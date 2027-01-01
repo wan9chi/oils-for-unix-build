@@ -6,7 +6,9 @@ macOS binaries of [Oils](https://oils.pub/), a Unix shell that can run `sh` and 
 
 We made this for [Vite Task](https://github.com/voidzero-dev/vite-task), the task runner behind `vp run` in [Vite+](https://viteplus.dev).
 
-To cache a task, Vite Task needs to know which files it reads and writes. On macOS, it finds out by injecting a library into the task's processes with `DYLD_INSERT_LIBRARIES`. But this doesn't work for programs that come with macOS, such as `/bin/sh` and `/bin/bash`, so Vite Task can't see which files they use. It runs Oils instead of those two.
+To cache a task, Vite Task needs to know which files it reads and writes. On macOS, it finds out by injecting a library into the task's processes with `DYLD_INSERT_LIBRARIES`. But this doesn't work for programs that come with macOS, such as `/bin/sh` and `/bin/bash`, so Vite Task can't see which files they use.
+
+So when a task runs one of these two shells, Vite Task swaps in Oils on the fly. If you use Vite Task, you don't have to do anything: keep writing `sh`, `bash` or `#!/bin/bash` as usual.
 
 We build Oils ourselves because:
 
