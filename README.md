@@ -4,9 +4,14 @@ Prebuilt macOS binaries of [Oils](https://oils.pub/), whose shell, OSH, runs `sh
 
 ## Why
 
-[Vite Task](https://github.com/voidzero-dev/vite-task), the task runner behind `vp run` in [Vite+](https://viteplus.dev), caches tasks by tracking the files they read and write. On macOS, it does this by injecting a library into every program a task runs, and macOS doesn't allow that for the programs it ships, `/bin/sh` and `/bin/bash` included.
+[Vite Task](https://github.com/voidzero-dev/vite-task), the task runner behind `vp run` in [Vite+](https://viteplus.dev), caches tasks by tracking the files they read and write. On macOS, it does this by using `DYLD_INSERT_LIBRARIES` to inject a library into every program a task runs, and macOS doesn't allow that for the programs it ships, `/bin/sh` and `/bin/bash` included.
 
-Many tasks run a shell, so Vite Task runs Oils in place of these two. This repository makes the binaries it bundles. They can also come from an Oils commit that isn't in a release yet, so that Vite Task gets fixes sooner.
+Many tasks run a shell, so Vite Task runs Oils in place of these two.
+
+We build Oils ourselves for two reasons:
+
+- **Unreleased changes**: Vite Task sometimes needs fixes that are in Oils's master branch, but not in a release yet.
+- **Permissive licenses only**: Vite Task bundles the binary, so we leave out dependencies that aren't permissively licensed, namely GNU Readline, which is under the GPL.
 
 Tools such as `ls`, `cp` and `grep` come from [darwin-utils](https://github.com/wan9chi/darwin-utils).
 
@@ -23,7 +28,7 @@ Pass it the name of a shell, or run it through a link with that name:
 ln -s oils-for-unix bash && ./bash -c 'echo hi'
 ```
 
-The names are `sh`, `bash`, `osh`, and `ysh` for Oils's own language. The binaries are built without readline, so they are for running scripts rather than for interactive use.
+The names are `sh`, `bash`, `osh`, and `ysh` for Oils's own language. Without Readline, the binaries are for running scripts rather than for interactive use.
 
 To check that an archive was built by this repository's workflow:
 
