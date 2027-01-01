@@ -10,6 +10,8 @@ To cache a task, Vite Task needs to know which files it reads and writes. On mac
 
 [oils-for-unix](https://oils.pub/) solves that. When a task runs `sh`, or a script that starts with `#!/bin/sh`, Vite Task runs oils-for-unix instead. The same goes for `bash`. This happens automatically, so you don't need to change your tasks.
 
+We chose oils-for-unix because it behaves consistently with Bash and has a permissive license.
+
 We build Oils ourselves because:
 
 - We sometimes need fixes that Oils hasn't released yet.
