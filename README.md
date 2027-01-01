@@ -1,6 +1,6 @@
 # oils-for-unix-build
 
-macOS binaries of [oils-for-unix](https://oils.pub/) (Oils for short), a Unix shell that can run `sh` and `bash` scripts.
+macOS binaries of [oils-for-unix](https://oils.pub/), a Unix shell that can run `sh` and `bash` scripts.
 
 ## Why
 
@@ -12,9 +12,9 @@ To cache a task, Vite Task needs to know which files it reads and writes. On mac
 
 We chose oils-for-unix because it behaves consistently with Bash and has a permissive license.
 
-We build Oils ourselves because:
+We build oils-for-unix ourselves because:
 
-- We sometimes need fixes that Oils hasn't released yet.
+- We sometimes need fixes that oils-for-unix hasn't released yet.
 - Vite Task ships with this binary, so we only want dependencies with permissive licenses. We build without GNU Readline, which is GPL.
 
 For tools like `ls`, `cp` and `grep`, see [darwin-utils](https://github.com/wan9chi/darwin-utils).
@@ -49,5 +49,5 @@ Build it on a Mac. The result is in `tmp`:
 
 To publish a release, set the version in `version.txt`, then run the [Build and Release workflow](https://github.com/wan9chi/oils-for-unix-build/actions/workflows/release.yml). The version can be:
 
-- An Oils release, such as `0.38.0`.
-- A commit on Oils's master branch, such as `0.38.0-git-<commit>`, with the full commit hash. Use a recent commit, because Oils deletes the source archives of old ones.
+- An oils-for-unix release, such as `0.38.0`.
+- A commit on oils-for-unix's master branch, such as `0.38.0-git-<commit>`, with the full commit hash. Use a recent commit, because oils-for-unix deletes the source archives of old ones.
