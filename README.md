@@ -1,6 +1,6 @@
 # oils-for-unix-build
 
-macOS binaries of [Oils](https://oils.pub/), a Unix shell that can run `sh` and `bash` scripts.
+macOS binaries of [oils-for-unix](https://oils.pub/) (Oils for short), a Unix shell that can run `sh` and `bash` scripts.
 
 ## Why
 
@@ -8,7 +8,7 @@ We made this for [Vite Task](https://github.com/voidzero-dev/vite-task), the tas
 
 To cache a task, Vite Task needs to know which files it reads and writes. On macOS, it finds out by injecting a library into the task's processes with `DYLD_INSERT_LIBRARIES`. But this doesn't work for programs that come with macOS, such as `/bin/sh` and `/bin/bash`, so Vite Task can't see which files they use.
 
-Oils solves that. When a task runs `sh`, or a script that starts with `#!/bin/sh`, Vite Task runs Oils instead. The same goes for `bash`. This happens automatically, so you don't need to change your tasks.
+[oils-for-unix](https://oils.pub/) solves that. When a task runs `sh`, or a script that starts with `#!/bin/sh`, Vite Task runs oils-for-unix instead. The same goes for `bash`. This happens automatically, so you don't need to change your tasks.
 
 We build Oils ourselves because:
 
