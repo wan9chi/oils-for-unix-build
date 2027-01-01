@@ -1,0 +1,46 @@
+The original names bash's builtins/times.def as its source, and bash is under
+the GPL. This is written from what POSIX says `times` prints.
+
+--- a/cpp/core.cc
++++ b/cpp/core.cc
+@@ -223,27 +223,22 @@
+   return Tuple3<double, double, double>(real, user, sys);
+ }
+ 
+-static void PrintClock(clock_t ticks, long ticks_per_sec) {
+-  double seconds = static_cast<double>(ticks) / ticks_per_sec;
+-  printf("%ldm%.3fs", static_cast<long>(seconds) / 60, fmod(seconds, 60));
+-}
+-
+-// bash source: builtins/times.def
++// POSIX specifies the output: a line for the shell and one for its children,
++// each with user and system time.
+ void PrintTimes() {
+-  struct tms t;
+-  if (times(&t) == -1) {
++  struct tms used;
++  if (::times(&used) == static_cast<clock_t>(-1)) {
+     throw Alloc<IOError>(errno);
+   }
+-  long ticks_per_sec = sysconf(_SC_CLK_TCK);
+-
+-  PrintClock(t.tms_utime, ticks_per_sec);
+-  putc(' ', stdout);
+-  PrintClock(t.tms_stime, ticks_per_sec);
+-  putc('\n', stdout);
+-  PrintClock(t.tms_cutime, ticks_per_sec);
+-  putc(' ', stdout);
+-  PrintClock(t.tms_cstime, ticks_per_sec);
+-  putc('\n', stdout);
++  const clock_t columns[2][2] = {{used.tms_utime, used.tms_stime},
++                                 {used.tms_cutime, used.tms_cstime}};
++  const double hz = sysconf(_SC_CLK_TCK);
++  for (const auto& line : columns) {
++    const double user = line[0] / hz;
++    const double sys = line[1] / hz;
++    printf("%.0fm%.3fs %.0fm%.3fs\n", floor(user / 60), fmod(user, 60),
++           floor(sys / 60), fmod(sys, 60));
++  }
+ }
+ 
+ bool InputAvailable(int fd) {

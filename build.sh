@@ -25,4 +25,7 @@ _build/oils.sh
 
 file _bin/cxx-opt-sh/oils-for-unix
 
-tar -czvf oils-for-unix-${VERSION}-darwin-${ARCH}.tar.gz -C _bin/cxx-opt-sh oils-for-unix
+# The licenses ask for copies of them next to the binary.
+cp LICENSE.txt ../THIRD_PARTY_NOTICES.txt _bin/cxx-opt-sh
+tar -czvf oils-for-unix-${VERSION}-darwin-${ARCH}.tar.gz -C _bin/cxx-opt-sh \
+  oils-for-unix LICENSE.txt THIRD_PARTY_NOTICES.txt
